@@ -69,6 +69,29 @@ tests/                       Unitarias, integracion y extremo a extremo
 
 ---
 
+## Arranque
+
+Requisitos: Node 24+ y pnpm 11+.
+
+```bash
+pnpm install
+pnpm dev          # desarrollo en http://localhost:3000
+pnpm build        # exporta el sitio estático a out/
+```
+
+Para un cliente nuevo se edita `contenido/sitio.json`. Si hace falta tocar un
+`.tsx`, la base tiene un hueco y se arregla aquí, no en la copia del cliente.
+
+| Ya funciona | Pendiente |
+|---|---|
+| Contenido validado con Zod en el build (`schemas/sitio.ts`) | Tokens y componentes compartidos de la Forja (`paquetes/` aún no existe) |
+| Anclas únicas aunque se repita un tipo de sección (`lib/anclas.ts`) | `lib/analitica.ts`, carga tras consentimiento |
+| Enlaces de navegación, pie y botones comprobados en el build | `lib/formularios.ts`, envío por webhook |
+| Sitemap, robots y datos estructurados de organización | Dirección visual (T-01) |
+| RUC, DNI, soles en céntimos y fecha en hora de Lima, con pruebas | Pruebas de extremo a extremo |
+
+---
+
 ## Lo que lleva esto sin excepcion
 
 Sea cual sea el tipo, aplican las capas base y la ingenieria transversal:

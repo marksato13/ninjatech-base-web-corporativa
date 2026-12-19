@@ -14,11 +14,30 @@ concurrency:
 
 jobs:
   verificar:
-    name: Tipos, lint y build
+    name: Tipos, lint, pruebas y build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Sin codigo todavia
-        run: |
-          echo "Este repositorio es una base: todavia no tiene codigo."
-          echo "Cuando lo tenga, aqui van typecheck, lint:check y build."
+
+      # Sin `version:`: la fija `packageManager` en package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Comprobar tipos
+        run: pnpm typecheck
+
+      - name: Comprobar estilo
+        run: pnpm lint:check
+
+      - name: Pruebas
+        run: pnpm test
+
+      - name: Construir
+        run: pnpm build
